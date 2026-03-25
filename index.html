@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>树洞微光 —— 留守儿童云端心理陪伴与多维社会干预平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+KuaiLe&display=swap');
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        .font-brand {
+            font-family: 'ZCOOL KuaiLe', cursive;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'forest-green': '#10B981',
+                        'glow-orange': '#F59E0B',
+                    },
+                    fontFamily: {
+                        'sans': ['Noto Sans SC', 'sans-serif'],
+                        'brand': ['ZCOOL KuaiLe', 'cursive'],
+                    },
+                    animation: {
+                        'glow': 'glow 3s infinite alternate',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { filter: 'drop-shadow(0 0 2px #F59E0B)' },
+                            '100%': { filter: 'drop-shadow(0 0 12px #F59E0B)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-b from-amber-50 to-emerald-50 text-slate-700">
+
+    <!-- 1. 顶部导航栏 (Navbar) -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/70 backdrop-blur-lg border-b border-white/50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#hero" class="flex items-center space-x-2 group">
+                    <i data-lucide="sparkles" class="w-8 h-8 text-glow-orange animate-glow"></i>
+                    <span class="text-2xl font-brand text-slate-800">树洞微光</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8 text-base font-medium text-slate-600">
+                    <a href="#hero" class="hover:text-glow-orange transition-colors">首页</a>
+                    <a href="#child-ui" class="hover:text-glow-orange transition-colors">小朋友入口</a>
+                    <a href="#governance" class="hover:text-glow-orange transition-colors">老师/社工后台</a>
+                    <a href="#data" class="hover:text-glow-orange transition-colors">调研实证数据</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-amber-100/50">
+                    <i data-lucide="menu" class="w-6 h-6 text-slate-600"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/90 backdrop-blur-md p-4 space-y-2">
+            <a href="#hero" class="block py-2 px-4 rounded-lg hover:bg-amber-100/50">首页</a>
+            <a href="#child-ui" class="block py-2 px-4 rounded-lg hover:bg-amber-100/50">小朋友入口</a>
+            <a href="#governance" class="block py-2 px-4 rounded-lg hover:bg-amber-100/50">老师/社工后台</a>
+            <a href="#data" class="block py-2 px-4 rounded-lg hover:bg-amber-100/50">调研实证数据</a>
+        </div>
+    </nav>
+
+    <main class="pt-20">
+        <!-- 2. 首屏展示区 (Hero Section) -->
+        <section id="hero" class="relative py-20 md:py-32 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
+                <div class="reveal order-2 lg:order-1">
+                    <h1 class="text-4xl md:text-5xl font-bold text-slate-800 leading-tight mb-6">
+                        树洞微光：<br>做留守儿童的<span class="text-glow-orange">云端倾听者</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 leading-relaxed max-w-xl mb-10">
+                        结合大语言模型与小学教育干预理论，为乡村留守儿童打造的安全、温暖的心理陪伴与微治理平台。
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#child-ui" class="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-forest-green text-white text-lg font-semibold shadow-lg shadow-emerald-200 hover:bg-emerald-600 transition-all transform hover:-translate-y-1">
+                            <i data-lucide="mail" class="w-6 h-6 mr-3"></i>
+                            进入大树爷爷的信箱
+                        </a>
+                        <a href="#governance" class="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-white text-slate-700 text-lg font-semibold border border-slate-200 hover:border-glow-orange hover:text-glow-orange transition-all transform hover:-translate-y-1 shadow-sm">
+                            查看治理机制
+                        </a>
+                    </div>
+                </div>
+                <div class="reveal order-1 lg:order-2">
+                    <div class="relative w-full max-w-lg mx-auto animate-float">
+                        <!-- Decorative Background Blurs -->
+                        <div class="absolute -top-10 -left-10 w-32 h-32 bg-amber-200/50 rounded-full blur-xl"></div>
+                        <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-emerald-200/50 rounded-full blur-xl"></div>
+                        
+                        <!-- The Photo Frame -->
+                        <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white bg-amber-100/30 group aspect-square flex items-center justify-center">
+                            <img src="children.jpg" alt="乡村小学真实调研照片" 
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+                                 class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            
+                            <!-- Placeholder if image not found -->
+                            <div class="hidden flex-col items-center justify-center text-amber-400">
+                                <i data-lucide="image" class="w-16 h-16 mb-2 opacity-40"></i>
+                                <p class="text-xs font-medium opacity-60">请将照片重命名为 children.jpg 放入文件夹</p>
+                            </div>
+                            
+                            <!-- Emotional Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+                            
+                            <!-- Floating Badge -->
+                            <div class="absolute bottom-4 left-4 right-4 glass-card p-3 rounded-2xl flex items-center space-x-3 border-white/50">
+                                <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
+                                    <i data-lucide="camera" class="w-6 h-6 text-glow-orange"></i>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-xs font-bold text-slate-700">真实调研足迹</p>
+                                    <p class="text-[10px] text-slate-500 italic">2026年3月 · 亳州周边乡村小学</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 核心界面模拟区 (Child UI) -->
+        <section id="child-ui" class="py-24">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="reveal p-8 md:p-12 rounded-3xl" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI2YwZjlmYSI+PC9yZWN0PjxwYXRoIGQ9Ik0gMTAsMCBMIDIwLDEwMCAwLDEwMCBaIiBmaWxsPSIjY2VlY2NjIj48L3BhdGg+PHBhdGggZD0iTSAzMCwwIEwgNDAsMTAwIDIwLDEwMCBaIiBmaWxsPSIjY2VlY2NjIj48L3BhdGg+PC9zdmc+'); background-color: #fdfbf4;">
+                    <h2 class="text-4xl font-brand text-slate-800 mb-8">把你的小秘密，放进树洞里吧~</h2>
+                    <div class="grid sm:grid-cols-3 gap-6 mb-10">
+                        <button id="write-letter-btn" class="group aspect-square bg-white/80 rounded-3xl flex flex-col items-center justify-center shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-4 border-transparent hover:border-glow-orange/50">
+                            <i data-lucide="mail-plus" class="w-16 h-16 text-glow-orange mb-4 transition-transform group-hover:scale-110"></i>
+                            <span class="text-2xl font-brand text-slate-700">写纸条</span>
+                        </button>
+                        <button id="mic-btn" class="group aspect-square bg-white/80 rounded-3xl flex flex-col items-center justify-center shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-4 border-transparent hover:border-forest-green/50">
+                            <i data-lucide="mic" class="w-16 h-16 text-forest-green mb-4 transition-transform group-hover:scale-110"></i>
+                            <span class="text-2xl font-brand text-slate-700">说悄悄话</span>
+                        </button>
+                        <button id="draw-btn" class="group aspect-square bg-white/80 rounded-3xl flex flex-col items-center justify-center shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-4 border-transparent hover:border-sky-400/50">
+                            <i data-lucide="palette" class="w-16 h-16 text-sky-400 mb-4 transition-transform group-hover:scale-110"></i>
+                            <span class="text-2xl font-brand text-slate-700">画一幅画</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Hidden input area -->
+                    <div id="letter-input-area" class="hidden text-left mt-8 transition-all duration-500">
+                        <textarea id="letter-textarea" class="w-full h-32 p-4 text-lg rounded-2xl border-2 border-slate-200 focus:ring-2 focus:ring-glow-orange focus:border-transparent" placeholder="写给大树爷爷的信..."></textarea>
+                        <div class="flex justify-end mt-4">
+                            <button id="send-letter-btn" class="px-6 py-3 bg-glow-orange text-white font-semibold rounded-xl shadow-md hover:bg-amber-500 transition-all">发送</button>
+                        </div>
+                    </div>
+
+                    <div id="echo-message" class="mt-8 p-6 bg-emerald-100/50 rounded-2xl border-l-4 border-forest-green text-left transition-all duration-500">
+                        <p class="text-lg font-semibold text-forest-green mb-2">来自树洞的温暖回音：</p>
+                        <p class="text-slate-700 text-lg leading-relaxed">小星星你好，大树爷爷听到啦！爸妈出去打工是为了建设更美的城市，他们心里一直都很爱你的哦。今天也要开心鸭！🌟</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 社会治理与风控机制 (Governance Model) -->
+        <section id="governance" class="py-24 bg-white/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl font-bold text-slate-800 mb-4">“隐形护盾”</h2>
+                    <p class="text-lg text-slate-600 max-w-3xl mx-auto">我们为留守儿童心理危机设计的“电子系+小教系”融合式分级干预风控网。</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="reveal p-8 glass-card rounded-3xl border-t-4 border-green-400 shadow-lg">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"><i data-lucide="leaf" class="w-9 h-9 text-green-600"></i></div>
+                        <h3 class="text-xl font-bold text-green-700 mb-3">绿灯：日常情绪疏导</h3>
+                        <p class="text-slate-600 leading-relaxed">AI化身“大树爷爷”进行认知行为疗法（CBT）共情回复，有效缓解一般性留守孤独感与学习压力。</p>
+                    </div>
+                    <div class="reveal p-8 glass-card rounded-3xl border-t-4 border-yellow-400 shadow-lg" style="transition-delay: 150ms;">
+                        <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6"><i data-lucide="bar-chart-3" class="w-9 h-9 text-yellow-600"></i></div>
+                        <h3 class="text-xl font-bold text-yellow-700 mb-3">黄灯：异常行为关注</h3>
+                        <p class="text-slate-600 leading-relaxed">平台自动生成脱敏的“班级情绪气象图”，提示乡村班主任本周需重点关注的学生，赋能线下精准关怀。</p>
+                    </div>
+                    <div class="reveal p-8 glass-card rounded-3xl border-t-4 border-red-500 shadow-lg" style="transition-delay: 300ms;">
+                        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6"><i data-lucide="siren" class="w-9 h-9 text-red-600"></i></div>
+                        <h3 class="text-xl font-bold text-red-700 mb-3">红灯：高危危机熔断</h3>
+                        <p class="text-slate-600 leading-relaxed">AIGC精准识别“欺凌、家暴、厌世”等高危语义，毫秒级越级弹窗报警，联动学校与村委会/社区社工介入。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 实证调研数据区 (Survey Data) -->
+        <section id="data" class="py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl font-bold text-slate-800 mb-4">从乡村中来，到泥土中去</h2>
+                    <p class="text-lg text-slate-600">我们的项目源于在亳州学院周边乡村小学的真实调研足迹。</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="reveal p-8 bg-white/60 rounded-3xl text-center shadow-md">
+                        <i data-lucide="map-pinned" class="w-12 h-12 text-glow-orange mx-auto mb-4"></i>
+                        <p class="text-4xl font-bold text-glow-orange mb-2">12所</p>
+                        <p class="text-lg text-slate-600 font-medium">乡村小学实地走访</p>
+                    </div>
+                    <div class="reveal p-8 bg-white/60 rounded-3xl text-center shadow-md" style="transition-delay: 150ms;">
+                        <i data-lucide="user-x" class="w-12 h-12 text-forest-green mx-auto mb-4"></i>
+                        <p class="text-4xl font-bold text-forest-green mb-2">73%</p>
+                        <p class="text-lg text-slate-600 font-medium">留守儿童遇事不愿倾诉</p>
+                    </div>
+                    <div class="reveal p-8 bg-white/60 rounded-3xl text-center shadow-md" style="transition-delay: 300ms;">
+                        <i data-lucide="graduation-cap" class="w-12 h-12 text-red-500 mx-auto mb-4"></i>
+                        <p class="text-4xl font-bold text-red-500 mb-2">1:1500+</p>
+                        <p class="text-lg text-slate-600 font-medium">师生与心理教师配比</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 页脚区 (Footer) -->
+        <footer class="bg-emerald-800/80 text-white mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
+                <p class="text-lg font-semibold mb-4">© 2026 亳州学院 电子系 & 小学教育系联合项目组</p>
+                <p class="text-emerald-200">用科技传递微光，让每个留守的童年都被温柔以待。</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = mobileMenu.querySelectorAll('a');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const navbarHeight = document.getElementById('navbar').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Child UI Interaction
+        const writeBtn = document.getElementById('write-letter-btn');
+        const micBtn = document.getElementById('mic-btn');
+        const drawBtn = document.getElementById('draw-btn');
+        const inputArea = document.getElementById('letter-input-area');
+        const sendBtn = document.getElementById('send-letter-btn');
+        const echoMessage = document.getElementById('echo-message');
+        const textarea = document.getElementById('letter-textarea');
+
+        const treeReplies = [
+            "小星星你好，大树爷爷听到啦！爸妈出去打工是为了建设更美的城市，他们心里一直都很爱你的哦。今天也要开心鸭！🌟",
+            "宝贝，大树爷爷知道你今天受委屈了。没关系的，深呼吸，大树爷爷会一直陪着你，我们一起把不开心都吹跑吧！🌬️",
+            "哇，你今天学到了新知识吗？真了不起！大树爷爷为你感到骄傲，继续加油，你一定会像小树苗一样茁壮成长的！🌳",
+            "有时候感到孤独是正常的，但别忘了，大树爷爷的根连着整片森林，你永远不是一个人。抱抱你！🤗",
+            "今天的天气真好呀，就像你的笑容一样。把烦恼写下来，让风把它们带走，只留下快乐在心底发芽吧！🌱",
+            "大树爷爷收到了你的悄悄话。虽然爸妈不在身边，但你的勇敢和善良就是最亮的光。记得按时吃饭，照顾好自己哦！🍱",
+            "别难过啦，大树爷爷给你变个魔术——把所有烦恼都变成甜甜的糖果！你要记得多笑笑，笑起来的你最漂亮了。🍭",
+            "大树爷爷听到了你的心声。你要相信，现在的努力都是为了以后更好的相聚。你是最棒的孩子，我们要一起加油呀！💪"
+        ];
+
+        // 模拟打字机效果
+        function typeWriter(text, element, speed = 50) {
+            element.innerText = "";
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    element.innerText += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        writeBtn.addEventListener('click', () => {
+            inputArea.classList.toggle('hidden');
+            if (!inputArea.classList.contains('hidden')) {
+                textarea.focus();
+                echoMessage.classList.add('hidden');
+            }
+        });
+
+        // 模拟语音录制交互
+        micBtn.addEventListener('click', () => {
+            inputArea.classList.add('hidden');
+            echoMessage.classList.add('hidden');
+            
+            // 模拟正在录音的 UI 反馈
+            const originalContent = micBtn.innerHTML;
+            micBtn.innerHTML = `
+                <div class="flex items-center space-x-1 mb-4">
+                    <div class="w-2 h-8 bg-forest-green animate-bounce"></div>
+                    <div class="w-2 h-12 bg-forest-green animate-bounce" style="animation-delay: 0.1s"></div>
+                    <div class="w-2 h-8 bg-forest-green animate-bounce" style="animation-delay: 0.2s"></div>
+                </div>
+                <span class="text-xl font-brand text-forest-green">正在听...</span>
+            `;
+            
+            setTimeout(() => {
+                micBtn.innerHTML = originalContent;
+                lucide.createIcons();
+                echoMessage.classList.remove('hidden');
+                const randomReply = treeReplies[Math.floor(Math.random() * treeReplies.length)];
+                const replyTextElement = echoMessage.querySelector('p:last-child');
+                typeWriter("大树爷爷听到你的悄悄话啦！" + randomReply, replyTextElement);
+            }, 2500);
+        });
+
+        // 模拟画画交互
+        drawBtn.addEventListener('click', () => {
+            inputArea.classList.add('hidden');
+            echoMessage.classList.add('hidden');
+            
+            const originalContent = drawBtn.innerHTML;
+            drawBtn.innerHTML = `
+                <i data-lucide="loader-2" class="w-16 h-16 text-sky-400 animate-spin mb-4"></i>
+                <span class="text-xl font-brand text-sky-400">正在打开画板...</span>
+            `;
+            lucide.createIcons();
+
+            setTimeout(() => {
+                drawBtn.innerHTML = originalContent;
+                lucide.createIcons();
+                echoMessage.classList.remove('hidden');
+                const replyTextElement = echoMessage.querySelector('p:last-child');
+                typeWriter("哇！你画得真棒！这朵小花（这棵小树）真漂亮，大树爷爷要把你的画挂在树枝上，让路过的风都夸夸你！🎨✨", replyTextElement);
+            }, 1500);
+        });
+
+        sendBtn.addEventListener('click', () => {
+            const userContent = textarea.value.trim();
+            if (userContent !== '') {
+                // 模拟发送状态
+                sendBtn.disabled = true;
+                sendBtn.innerHTML = '<i data-lucide="loader-2" class="w-5 h-5 animate-spin mr-2"></i>大树爷爷正在思考中...';
+                lucide.createIcons();
+                
+                // 模拟 AI 思考延迟后返回随机语库
+                setTimeout(() => {
+                    inputArea.classList.add('hidden');
+                    echoMessage.classList.remove('hidden');
+                    
+                    // 随机选取回复
+                    const randomReply = treeReplies[Math.floor(Math.random() * treeReplies.length)];
+                    const replyTextElement = echoMessage.querySelector('p:last-child');
+                    typeWriter(randomReply, replyTextElement);
+                    
+                    // 重置状态
+                    textarea.value = '';
+                    sendBtn.disabled = false;
+                    sendBtn.innerText = '发送';
+                }, 1000); 
+            }
+        });
+
+    </script>
+</body>
+</html>
