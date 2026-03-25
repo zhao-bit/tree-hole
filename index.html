@@ -120,15 +120,9 @@
                         
                         <!-- The Photo Frame -->
                         <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white bg-amber-100/30 group aspect-square flex items-center justify-center">
-                            <img src="children.jpg" alt="乡村小学真实调研照片" 
-                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
+                            <img src="./children.jpg" alt="乡村小学真实调研照片" 
+                                 onerror="this.src='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1000&auto=format&fit=crop'; console.log('本地图片加载失败，已切换至备用网络图片')"
                                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                            
-                            <!-- Placeholder if image not found -->
-                            <div class="hidden flex-col items-center justify-center text-amber-400">
-                                <i data-lucide="image" class="w-16 h-16 mb-2 opacity-40"></i>
-                                <p class="text-xs font-medium opacity-60">请将照片重命名为 children.jpg 放入文件夹</p>
-                            </div>
                             
                             <!-- Emotional Overlay -->
                             <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
